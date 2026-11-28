@@ -1,0 +1,2425 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "device": "cpu",
+  "cpu_threads": 6,
+  "pair_batch_size": 12,
+  "versions": {
+    "python": "3.10.11",
+    "torch": "2.6.0",
+    "transformer-lens": "2.16.1",
+    "transformers": "4.51.3",
+    "sae-lens": "5.10.7",
+    "huggingface-hub": "0.36.2",
+    "numpy": "1.26.4",
+    "matplotlib": "3.10.9"
+  },
+  "model": {
+    "name": "gpt2-small",
+    "repo": "gpt2",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "settings": {
+      "fold_ln": true,
+      "center_writing_weights": true,
+      "center_unembed": true,
+      "fold_value_biases": true,
+      "refactor_factored_attn_matrices": false,
+      "default_prepend_bos": true,
+      "dtype": "float32"
+    }
+  },
+  "sae_checkpoint": {
+    "release": "gpt2-small-res-jb",
+    "id": "blocks.9.hook_resid_pre",
+    "repo": "jbloom/GPT2-Small-SAEs-Reformatted",
+    "revision": "57d08a4fd333fbf18caf3fbea63ceeb88e2f50d9",
+    "d_in": 768,
+    "d_sae": 24576,
+    "dtype": "float32",
+    "checkpoint_training_dataset": "Skylion007/openwebtext",
+    "preprocessing": {
+      "architecture": "standard",
+      "normalize_activations": "none",
+      "apply_b_dec_to_input": true,
+      "prepend_bos": true,
+      "activation_fn_str": "relu",
+      "finetuning_scaling_factor": false
+    },
+    "registry_model_overrides": {
+      "center_writing_weights": true
+    },
+    "sha256": {
+      "sae_weights.safetensors": "beee562c3fee612b76c0e79994d45b82780c2055cfa1305d2644b598d49efec7",
+      "cfg.json": "c6d4f121d8237a8fb4525d27d91b365dc5d83c9d97c727aca0bf4b975b38cce5"
+    }
+  },
+  "site": "blocks.9.hook_resid_pre",
+  "attention_head": "L9H9",
+  "splits": {
+    "development": {
+      "name": "development",
+      "seed": 42,
+      "matched_pairs": 156,
+      "oriented_examples": 312,
+      "names": [
+        "Alice",
+        "Bob",
+        "Claire",
+        "Daniel",
+        "Emma",
+        "Frank",
+        "Grace",
+        "Henry",
+        "Jack",
+        "Linda",
+        "Mark",
+        "Nina",
+        "Peter"
+      ],
+      "template_families": {
+        "arrival": "When {first} and {second} arrived at the station, {subject} gave a ticket to",
+        "joint_activity": "While {first} and {second} were preparing dinner, {subject} passed a plate to"
+      },
+      "pair_manifest_sha256": "4fd2ab7d195d39009aea55ee1b35c17a543707e051303f077cf42758a5d05754"
+    },
+    "test": {
+      "name": "test",
+      "seed": 42,
+      "matched_pairs": 156,
+      "oriented_examples": 312,
+      "names": [
+        "Aaron",
+        "Ben",
+        "Carol",
+        "David",
+        "Emily",
+        "George",
+        "Helen",
+        "Jamie",
+        "Laura",
+        "Michael",
+        "Rachel",
+        "Sarah",
+        "William"
+      ],
+      "template_families": {
+        "two_sentences": "Yesterday, {first} and {second} went to the market. Then {subject} handed a basket to",
+        "coordinated_clauses": "At the office, {first} and {second} sorted the mail, and {subject} delivered a letter to"
+      },
+      "pair_manifest_sha256": "e2fbecfec455caa062932f247a56782ffaa15d35a030c5d2697a834b92db6f0d"
+    }
+  },
+  "legacy_sanity": {
+    "clean_gap": 3.5518696308135986,
+    "corrupted_gap": -3.5518698692321777,
+    "full_residual_gap": 3.114191770553589,
+    "normalized_recovery": 0.9383876815503737,
+    "saved_recovery": 0.9384,
+    "oriented_prompts": 8,
+    "model_settings": {
+      "fold_ln": true,
+      "center_writing_weights": true,
+      "center_unembed": true,
+      "fold_value_biases": true,
+      "refactor_factored_attn_matrices": true,
+      "default_prepend_bos": true,
+      "dtype": "float32"
+    }
+  },
+  "ranking": {
+    "selected_feature_ids": [
+      1721,
+      15147,
+      3983,
+      14844,
+      9434,
+      20093,
+      16110,
+      20520,
+      14674,
+      4497,
+      16001,
+      22002,
+      12344,
+      21258,
+      10502,
+      3081
+    ],
+    "development_scores": [
+      0.7207181989782466,
+      0.19342440931508556,
+      0.15124168633766927,
+      0.14194357839339014,
+      0.08900894788157296,
+      0.08387854948043054,
+      0.08282983245869847,
+      0.03833422425869242,
+      0.03792982594015298,
+      0.0377716622781967,
+      0.020480369838202395,
+      0.01914648704382088,
+      0.01912391399885248,
+      0.018392115132510066,
+      0.017312564225927092,
+      0.017242806938063435
+    ],
+    "score": "Mean of signed activation difference times decoder-projected corrupted gap gradient",
+    "development_activation_counts": [
+      156,
+      150,
+      128,
+      131,
+      114,
+      120,
+      167,
+      168,
+      56,
+      225,
+      118,
+      113,
+      312,
+      131,
+      53,
+      107
+    ],
+    "feature_budgets": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ]
+  },
+  "random_control": {
+    "seed": 43,
+    "draw_feature_ids": [
+      [
+        16508,
+        22201,
+        2771,
+        18912,
+        11457,
+        24128,
+        59,
+        6599,
+        14577,
+        20495,
+        6562,
+        3278,
+        20971,
+        4322,
+        23410,
+        23456
+      ],
+      [
+        7679,
+        22201,
+        2771,
+        18912,
+        11457,
+        24284,
+        59,
+        6599,
+        1116,
+        20495,
+        6562,
+        5098,
+        19301,
+        4322,
+        6060,
+        23456
+      ],
+      [
+        15379,
+        22201,
+        2771,
+        18912,
+        11457,
+        24128,
+        59,
+        6599,
+        14577,
+        20495,
+        6562,
+        19512,
+        9701,
+        4322,
+        6060,
+        9690
+      ],
+      [
+        12755,
+        22201,
+        2771,
+        18912,
+        11457,
+        24284,
+        59,
+        6599,
+        14577,
+        20495,
+        6562,
+        5098,
+        14247,
+        4322,
+        23410,
+        23456
+      ],
+      [
+        23655,
+        22201,
+        2771,
+        18912,
+        11457,
+        24284,
+        59,
+        22424,
+        14577,
+        20495,
+        24128,
+        3278,
+        295,
+        4322,
+        6060,
+        23456
+      ],
+      [
+        20887,
+        15768,
+        2771,
+        18912,
+        11457,
+        24128,
+        59,
+        6599,
+        1116,
+        20495,
+        24284,
+        3278,
+        20565,
+        4322,
+        23410,
+        9690
+      ],
+      [
+        20575,
+        15768,
+        2771,
+        18912,
+        11457,
+        24128,
+        59,
+        22424,
+        14577,
+        20495,
+        6562,
+        5098,
+        8481,
+        17348,
+        23410,
+        9690
+      ],
+      [
+        11214,
+        22201,
+        2771,
+        18912,
+        11457,
+        24128,
+        59,
+        6599,
+        1116,
+        20495,
+        6562,
+        3278,
+        20565,
+        4322,
+        23410,
+        9690
+      ],
+      [
+        20575,
+        22201,
+        2771,
+        18912,
+        11457,
+        24284,
+        59,
+        6599,
+        1116,
+        20495,
+        24128,
+        3278,
+        23014,
+        1315,
+        6060,
+        9690
+      ],
+      [
+        1618,
+        15768,
+        2771,
+        18912,
+        11457,
+        24128,
+        59,
+        6599,
+        1116,
+        20495,
+        24284,
+        5098,
+        23014,
+        1315,
+        23410,
+        9690
+      ]
+    ],
+    "matching": "Nearest development activation count, excluding selected IDs",
+    "draw_activation_counts": [
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        174,
+        56,
+        229,
+        116,
+        112,
+        312,
+        130,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        174,
+        56,
+        229,
+        116,
+        112,
+        312,
+        130,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        174,
+        56,
+        229,
+        116,
+        112,
+        312,
+        130,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        174,
+        56,
+        229,
+        116,
+        112,
+        312,
+        130,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        162,
+        56,
+        229,
+        120,
+        112,
+        312,
+        130,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        174,
+        56,
+        229,
+        120,
+        112,
+        312,
+        130,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        162,
+        56,
+        229,
+        116,
+        112,
+        312,
+        132,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        174,
+        56,
+        229,
+        116,
+        112,
+        312,
+        130,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        174,
+        56,
+        229,
+        120,
+        112,
+        312,
+        130,
+        53,
+        106
+      ],
+      [
+        156,
+        150,
+        128,
+        131,
+        114,
+        120,
+        165,
+        174,
+        56,
+        229,
+        120,
+        112,
+        312,
+        130,
+        53,
+        106
+      ]
+    ]
+  },
+  "invariant_checks": {
+    "empty_max_end_logit_error": 1.1444091796875e-05,
+    "empty_max_head_attention_error": 5.662441253662109e-07,
+    "all_features_max_reconstruction_delta_error": 5.7220458984375e-06,
+    "nonzero_native_hook_max_end_logit_error": 1.52587890625e-05
+  },
+  "summary": {
+    "pair_count": 156,
+    "oriented_prompt_count": 312,
+    "bootstrap": {
+      "seed": 44,
+      "draws": 2000,
+      "recovery_draws_with_nonzero_clean_corrupted_span": 2000,
+      "clean_corrupted_logit_gap_span": {
+        "estimate": 6.503384003272423,
+        "ci95": [
+          6.0573930740356445,
+          6.951133001156341
+        ]
+      }
+    },
+    "baselines": {
+      "clean": {
+        "logit_gap": {
+          "estimate": 3.2516920016362114,
+          "ci95": [
+            3.0286965370178223,
+            3.4755665005781706
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.9967948717948703,
+          "ci95": [
+            0.990384615384615,
+            0.9999999999999998
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.9935897435897421,
+          "ci95": [
+            0.9807692307692303,
+            0.9999999999999998
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.6607508743898227,
+          "ci95": [
+            0.625286191361598,
+            0.6960554215089918
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.05553580772091385,
+          "ci95": [
+            0.05110279269475798,
+            0.0602023473784823
+          ]
+        },
+        "attention_contrast": {
+          "estimate": 0.6052150666689088,
+          "ci95": [
+            0.5658751407151169,
+            0.6436647176288645
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 6.503384003272423,
+          "ci95": [
+            6.0573930740356445,
+            6.951133001156341
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.9935897435897421,
+          "ci95": [
+            0.9807692307692304,
+            0.9999999999999998
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.6052150666689089,
+          "ci95": [
+            0.5658751407151169,
+            0.6436647176288645
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.6052150666689089,
+          "ci95": [
+            -0.6436647176288645,
+            -0.5658751407151169
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 1.2104301333378176,
+          "ci95": [
+            1.1317502814302338,
+            1.287329435257729
+          ]
+        }
+      },
+      "corrupted": {
+        "logit_gap": {
+          "estimate": -3.2516920016362114,
+          "ci95": [
+            -3.475566500578171,
+            -3.0286965370178223
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.003205128205128205,
+          "ci95": [
+            0.0,
+            0.009615384615384616
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.05553580772091385,
+          "ci95": [
+            0.05110279269475798,
+            0.0602023473784823
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.6607508743898227,
+          "ci95": [
+            0.625286191361598,
+            0.6960554215089918
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.6052150666689088,
+          "ci95": [
+            -0.6436647176288645,
+            -0.565875140715117
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "full_residual": {
+        "logit_gap": {
+          "estimate": 2.696356036724187,
+          "ci95": [
+            2.4721673324322087,
+            2.914262767632801
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.9455128205128192,
+          "ci95": [
+            0.9198717948717945,
+            0.9679487179487176
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.942307692307691,
+          "ci95": [
+            0.9134615384615382,
+            0.9647435897435898
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.63531512590364,
+          "ci95": [
+            0.6017959385178984,
+            0.6680887561052655
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.05394316276345843,
+          "ci95": [
+            0.049577801506501804,
+            0.058546263085046145
+          ]
+        },
+        "attention_contrast": {
+          "estimate": 0.5813719631401815,
+          "ci95": [
+            0.5440939714696958,
+            0.6178198811699053
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.9146081540575512,
+          "ci95": [
+            0.9047734878779796,
+            0.9236038250359363
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 5.948048038360398,
+          "ci95": [
+            5.509556839557794,
+            6.382001219345974
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.942307692307691,
+          "ci95": [
+            0.9134615384615382,
+            0.9647435897435899
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.5797793181827262,
+          "ci95": [
+            0.5424144174315305,
+            0.6162230942474614
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.6068077116263643,
+          "ci95": [
+            -0.6452971596842615,
+            -0.5675536612192118
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 1.1865870298090901,
+          "ci95": [
+            1.109797374342545,
+            1.2606624578196668
+          ]
+        }
+      },
+      "all_features": {
+        "logit_gap": {
+          "estimate": -1.1689883378835821,
+          "ci95": [
+            -1.242257094536072,
+            -1.094542216643309
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.2083333333333332,
+          "ci95": [
+            0.16987179487179488,
+            0.24358974358974358
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.205128205128205,
+          "ci95": [
+            0.16666666666666669,
+            0.24038461538461536
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.18520008975293678,
+          "ci95": [
+            0.17297899825244736,
+            0.19704358915623746
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.3778692318174319,
+          "ci95": [
+            0.36726538143896814,
+            0.38808219537007604
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.19266914206449515,
+          "ci95": [
+            -0.20653922172578182,
+            -0.1792052687522627
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.3202492214368148,
+          "ci95": [
+            0.30002774613205324,
+            0.33798486969978836
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 2.0827036637526293,
+          "ci95": [
+            1.8265430439741186,
+            2.3337797378882374
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.205128205128205,
+          "ci95": [
+            0.16666666666666669,
+            0.24038461538461536
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.12966428203202293,
+          "ci95": [
+            0.11457689605341347,
+            0.14423548636322006
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.2828816425723908,
+          "ci95": [
+            -0.3138128698128871,
+            -0.2524354327320813
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.41254592460441364,
+          "ci95": [
+            0.3683500076686098,
+            0.4571518602925958
+          ]
+        }
+      }
+    },
+    "top": {
+      "1": {
+        "logit_gap": {
+          "estimate": -2.8623122343650222,
+          "ci95": [
+            -3.0431359388889403,
+            -2.691361525807625
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.016025641025641024,
+          "ci95": [
+            0.003205128205128205,
+            0.028846153846153848
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.01282051282051282,
+          "ci95": [
+            0.003205128205128205,
+            0.02564102564102564
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.07396838203212842,
+          "ci95": [
+            0.07034524564636135,
+            0.07749410942741607
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.6230282423874507,
+          "ci95": [
+            0.5923051467236992,
+            0.6533900457303013
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.5490598603553223,
+          "ci95": [
+            -0.5809950031830783,
+            -0.5167476176045641
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.059873408532428354,
+          "ci95": [
+            0.053218006660296406,
+            0.06594004728782116
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.38937976727118917,
+          "ci95": [
+            0.32757026606645345,
+            0.44877481407079883
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.01282051282051282,
+          "ci95": [
+            0.003205128205128205,
+            0.02564102564102564
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.018432574311214575,
+          "ci95": [
+            0.015462171750280106,
+            0.021253304040575845
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.037722632002372025,
+          "ci95": [
+            -0.04294396426098848,
+            -0.03222375233084517
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.0561552063135865,
+          "ci95": [
+            0.04794919961410084,
+            0.06398209938810265
+          ]
+        }
+      },
+      "2": {
+        "logit_gap": {
+          "estimate": -2.561744106121552,
+          "ci95": [
+            -2.7179557854548477,
+            -2.4172633495086275
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.02564102564102564,
+          "ci95": [
+            0.009615384615384616,
+            0.044871794871794865
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.022435897435897433,
+          "ci95": [
+            0.009615384615384616,
+            0.03846153846153847
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.08926700015674727,
+          "ci95": [
+            0.08502303200030628,
+            0.09334854743831852
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.5983521545258087,
+          "ci95": [
+            0.5695450037646178,
+            0.626520875092739
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.5090851543690617,
+          "ci95": [
+            -0.5376082373710792,
+            -0.4804179177258331
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.10609059762847867,
+          "ci95": [
+            0.09574443133233183,
+            0.11531514859332533
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.6899478955146594,
+          "ci95": [
+            0.5895548329903532,
+            0.7875332139241392
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.022435897435897436,
+          "ci95": [
+            0.009615384615384614,
+            0.038461538461538464
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.03373119243583342,
+          "ci95": [
+            0.02881000648583441,
+            0.03851543833660775
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.06239871986401402,
+          "ci95": [
+            -0.07047820488970079,
+            -0.054270849542883484
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.09612991229984713,
+          "ci95": [
+            0.08337605135158634,
+            0.10884785336893392
+          ]
+        }
+      },
+      "4": {
+        "logit_gap": {
+          "estimate": -2.2168589983230973,
+          "ci95": [
+            -2.3327053809013125,
+            -2.111087297323423
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.04807692307692308,
+          "ci95": [
+            0.02564102564102564,
+            0.07371794871794872
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.04487179487179488,
+          "ci95": [
+            0.025641025641025637,
+            0.06730769230769232
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.11074205084393422,
+          "ci95": [
+            0.10509280304078203,
+            0.1163399720630155
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.5583974963579421,
+          "ci95": [
+            0.5332063461976269,
+            0.5828074539605621
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.447655445514008,
+          "ci95": [
+            -0.4714869674722043,
+            -0.42416825535802694
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.15912223586864913,
+          "ci95": [
+            0.1457969009425718,
+            0.17119258347849425
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 1.0348330033131141,
+          "ci95": [
+            0.8860447791906505,
+            1.1730503398638505
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.04487179487179487,
+          "ci95": [
+            0.025641025641025637,
+            0.06730769230769232
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.055206243123020374,
+          "ci95": [
+            0.04765956961377806,
+            0.06252059742990426
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.1023533780318806,
+          "ci95": [
+            -0.11508825621567674,
+            -0.08967384183182367
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.1575596211549008,
+          "ci95": [
+            0.13704970623339474,
+            0.177193716235193
+          ]
+        }
+      },
+      "8": {
+        "logit_gap": {
+          "estimate": -1.7266281292988699,
+          "ci95": [
+            -1.814107925005448,
+            -1.6438196889100931
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.11538461538461543,
+          "ci95": [
+            0.08333333333333334,
+            0.14743589743589747
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.11217948717948723,
+          "ci95": [
+            0.08012820512820513,
+            0.1442307692307692
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.14835684738742808,
+          "ci95": [
+            0.1392606744030789,
+            0.15694190459116955
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.47616188715283686,
+          "ci95": [
+            0.45830405226383264,
+            0.49372548090938756
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.32780503976540876,
+          "ci95": [
+            -0.3438578359328974,
+            -0.31246665148183894
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.23450312507610624,
+          "ci95": [
+            0.21806984964427764,
+            0.24834098864177112
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 1.5250638723373415,
+          "ci95": [
+            1.334304130383027,
+            1.7085983226696655
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.11217948717948723,
+          "ci95": [
+            0.08012820512820513,
+            0.14423076923076922
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.09282103966651423,
+          "ci95": [
+            0.08117378496156165,
+            0.1036756006871702
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.18458898723698586,
+          "ci95": [
+            -0.20541292847707293,
+            -0.16390646703612932
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.27741002690350003,
+          "ci95": [
+            0.2455214362036387,
+            0.30845005925038077
+          ]
+        }
+      },
+      "16": {
+        "logit_gap": {
+          "estimate": -1.5524999361771803,
+          "ci95": [
+            -1.6347548564275105,
+            -1.47485773784992
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.1538461538461539,
+          "ci95": [
+            0.11858974358974361,
+            0.1891025641025641
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.1506410256410257,
+          "ci95": [
+            0.1153846153846154,
+            0.18277243589743553
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.16017897742895934,
+          "ci95": [
+            0.15004658658088793,
+            0.16982287193935078
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.439069815744192,
+          "ci95": [
+            0.42501335973278265,
+            0.45333098158694046
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.27889083831523287,
+          "ci95": [
+            -0.2926021920466342,
+            -0.2653523841825798
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.26127813836673625,
+          "ci95": [
+            0.2444284608818927,
+            0.2760001761335998
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 1.6991920654590311,
+          "ci95": [
+            1.4952898629964924,
+            1.9005437233509155
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.15064102564102572,
+          "ci95": [
+            0.1153846153846154,
+            0.18277243589743553
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.10464316970804549,
+          "ci95": [
+            0.09180332284594417,
+            0.11691830074100253
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.2216810586456307,
+          "ci95": [
+            -0.24669593501692796,
+            -0.19694951709407663
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.3263242283536759,
+          "ci95": [
+            0.28898091991985164,
+            0.36241585905582513
+          ]
+        }
+      }
+    },
+    "random": {
+      "1": {
+        "logit_gap": {
+          "estimate": -3.2512094898101616,
+          "ci95": [
+            -3.475070631030279,
+            -3.0282367647993254
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.003205128205128205,
+          "ci95": [
+            0.0,
+            0.009615384615384616
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.055557806844463375,
+          "ci95": [
+            0.05112962514815315,
+            0.06022032196317014
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.6606863799242255,
+          "ci95": [
+            0.6252416262972669,
+            0.6959859025055687
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.6051285730797621,
+          "ci95": [
+            -0.6435787181695074,
+            -0.565776805807605
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 7.419396206760425e-05,
+          "ci95": [
+            4.2589651298654685e-05,
+            0.00010664457998807951
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.00048251182604985843,
+          "ci95": [
+            0.00027417454199862856,
+            0.0007000578366790019
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 2.199912354952649e-05,
+          "ci95": [
+            1.3337710134271422e-05,
+            3.054242991941784e-05
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -6.449446559719796e-05,
+          "ci95": [
+            -8.262159481925435e-05,
+            -4.582246001334502e-05
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 8.649358914669669e-05,
+          "ci95": [
+            6.087677330602892e-05,
+            0.0001121045885437821
+          ]
+        },
+        "draw_estimates": [
+          {
+            "logit_gap": -3.2495707884812965,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05575297774582092,
+            "subject_attention": 0.660226322328433,
+            "attention_contrast": -0.604473344582612
+          },
+          {
+            "logit_gap": -3.251692010806157,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05553580797687829,
+            "subject_attention": 0.6607508608259451,
+            "attention_contrast": -0.6052150528490668
+          },
+          {
+            "logit_gap": -3.2516403992970786,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05552988144000455,
+            "subject_attention": 0.6607650596266373,
+            "attention_contrast": -0.6052351781866329
+          },
+          {
+            "logit_gap": -3.2516762965764756,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05553898171526201,
+            "subject_attention": 0.6607413750906022,
+            "attention_contrast": -0.6052023933753401
+          },
+          {
+            "logit_gap": -3.2522564148291564,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05554925608418834,
+            "subject_attention": 0.6606967636885551,
+            "attention_contrast": -0.6051475076043668
+          },
+          {
+            "logit_gap": -3.2521235881707606,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.055569598410586014,
+            "subject_attention": 0.6606970173903765,
+            "attention_contrast": -0.6051274189797905
+          },
+          {
+            "logit_gap": -3.251942426730425,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05552565005946702,
+            "subject_attention": 0.6607685240988548,
+            "attention_contrast": -0.6052428740393878
+          },
+          {
+            "logit_gap": -3.251194308965634,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.055545513430656564,
+            "subject_attention": 0.6606414274622997,
+            "attention_contrast": -0.6050959140316431
+          },
+          {
+            "logit_gap": -3.251942426730425,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05552565005946702,
+            "subject_attention": 0.6607685240988548,
+            "attention_contrast": -0.6052428740393878
+          },
+          {
+            "logit_gap": -3.2480562375142026,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05550475152230296,
+            "subject_attention": 0.6608079246316965,
+            "attention_contrast": -0.6053031731093935
+          }
+        ]
+      },
+      "2": {
+        "logit_gap": {
+          "estimate": -3.2479544804646423,
+          "ci95": [
+            -3.4713841215234535,
+            -3.0259736703374442
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.003205128205128205,
+          "ci95": [
+            0.0,
+            0.009615384615384616
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.05545444587519458,
+          "ci95": [
+            0.05103052611968077,
+            0.06011182260001918
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.6608825911123019,
+          "ci95": [
+            0.6253810020359473,
+            0.6962047656260143
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.6054281452371073,
+          "ci95": [
+            -0.643843002512256,
+            -0.5661341589307417
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.0005747040571014166,
+          "ci95": [
+            0.00039882940467337707,
+            0.0007532929044793421
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.0037375211715691137,
+          "ci95": [
+            0.0025744424492885496,
+            0.004985766227428245
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention_change": {
+          "estimate": -8.136184571926747e-05,
+          "ci95": [
+            -0.0001128801706848587,
+            -5.1714141493274515e-05
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": 0.00013171672247913602,
+          "ci95": [
+            5.3893909192881396e-05,
+            0.0002077553668415888
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": -0.00021307856819852145,
+          "ci95": [
+            -0.00031506654898504625,
+            -0.00011079962787234069
+          ]
+        },
+        "draw_estimates": [
+          {
+            "logit_gap": -3.2449360138330703,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05560495411098087,
+            "subject_attention": 0.6605097487186774,
+            "attention_contrast": -0.6049047946076965
+          },
+          {
+            "logit_gap": -3.24703826659765,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05538831343810904,
+            "subject_attention": 0.6610305913461324,
+            "attention_contrast": -0.6056422779080234
+          },
+          {
+            "logit_gap": -3.2469871380390267,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.055382386635569554,
+            "subject_attention": 0.6610447489775908,
+            "attention_contrast": -0.6056623623420213
+          },
+          {
+            "logit_gap": -3.2470219899446535,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05539146580383367,
+            "subject_attention": 0.6610211001661344,
+            "attention_contrast": -0.6056296343623007
+          },
+          {
+            "logit_gap": -3.247616627277472,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05540157696090412,
+            "subject_attention": 0.6609757573654255,
+            "attention_contrast": -0.6055741804045213
+          },
+          {
+            "logit_gap": -3.2521235881707606,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.055569598410586014,
+            "subject_attention": 0.6606970173903765,
+            "attention_contrast": -0.6051274189797905
+          },
+          {
+            "logit_gap": -3.251942426730425,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05552565005946702,
+            "subject_attention": 0.6607685240988548,
+            "attention_contrast": -0.6052428740393878
+          },
+          {
+            "logit_gap": -3.2465338003941073,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05539760742379794,
+            "subject_attention": 0.6609222727039685,
+            "attention_contrast": -0.6055246652801706
+          },
+          {
+            "logit_gap": -3.247288716145051,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.055378154386394624,
+            "subject_attention": 0.6610482257241622,
+            "attention_contrast": -0.6056700713377676
+          },
+          {
+            "logit_gap": -3.2480562375142026,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05550475152230296,
+            "subject_attention": 0.6608079246316965,
+            "attention_contrast": -0.6053031731093935
+          }
+        ]
+      },
+      "4": {
+        "logit_gap": {
+          "estimate": -3.245058872455205,
+          "ci95": [
+            -3.467859103549749,
+            -3.023509426376759
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.003205128205128205,
+          "ci95": [
+            0.0,
+            0.009615384615384616
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.05547038245513716,
+          "ci95": [
+            0.05105984777439796,
+            0.06011196760695665
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.6608526530365147,
+          "ci95": [
+            0.6253476560657891,
+            0.6961506036924532
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.6053822705813777,
+          "ci95": [
+            -0.6438014970843091,
+            -0.5661189078821814
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.0010199504100739732,
+          "ci95": [
+            0.0007715608483983478,
+            0.0012901406985766437
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.006633129181006225,
+          "ci95": [
+            0.004911351257410402,
+            0.008511402798004695
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention_change": {
+          "estimate": -6.542526577668628e-05,
+          "ci95": [
+            -0.00010549474376928981,
+            -2.504816964389451e-05
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": 0.00010177864669203007,
+          "ci95": [
+            6.877731842347413e-06,
+            0.00019763646169730363
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": -0.0001672039124689384,
+          "ci95": [
+            -0.0003004135895038812,
+            -3.918424378618907e-05
+          ]
+        },
+        "draw_estimates": [
+          {
+            "logit_gap": -3.2420497429676547,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05562084549642467,
+            "subject_attention": 0.6604788591846441,
+            "attention_contrast": -0.6048580136882195
+          },
+          {
+            "logit_gap": -3.2441258430480957,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05540430403086178,
+            "subject_attention": 0.6610003167715592,
+            "attention_contrast": -0.6055960127406974
+          },
+          {
+            "logit_gap": -3.2440746411299095,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05539837739249775,
+            "subject_attention": 0.6610144717284502,
+            "attention_contrast": -0.6056160943359524
+          },
+          {
+            "logit_gap": -3.244109551111857,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05540745651598673,
+            "subject_attention": 0.6609908263557233,
+            "attention_contrast": -0.6055833698397365
+          },
+          {
+            "logit_gap": -3.244707859479464,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05541768298840347,
+            "subject_attention": 0.6609449431013602,
+            "attention_contrast": -0.6055272601129568
+          },
+          {
+            "logit_gap": -3.2492573780891223,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05558534462108629,
+            "subject_attention": 0.6606686312514238,
+            "attention_contrast": -0.6050832866303375
+          },
+          {
+            "logit_gap": -3.249081327364995,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05554141623967249,
+            "subject_attention": 0.6607399081381468,
+            "attention_contrast": -0.6051984918984743
+          },
+          {
+            "logit_gap": -3.2436256989454613,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05541369466197629,
+            "subject_attention": 0.6608914181303519,
+            "attention_contrast": -0.6054777234683757
+          },
+          {
+            "logit_gap": -3.2443762925954966,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05539414497914736,
+            "subject_attention": 0.661017951149589,
+            "attention_contrast": -0.6056238061704416
+          },
+          {
+            "logit_gap": -3.245180389820001,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05552055762531475,
+            "subject_attention": 0.6607792045539006,
+            "attention_contrast": -0.6052586469285859
+          }
+        ]
+      },
+      "8": {
+        "logit_gap": {
+          "estimate": -3.2442076679987775,
+          "ci95": [
+            -3.4684841024264315,
+            -3.0227406825010594
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.003205128205128205,
+          "ci95": [
+            0.0,
+            0.009615384615384616
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.055526376919890305,
+          "ci95": [
+            0.051093916632675346,
+            0.06019693526851858
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.6605529821024108,
+          "ci95": [
+            0.625102523323268,
+            0.6958048405261852
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.6050266051825206,
+          "ci95": [
+            -0.6433753629371555,
+            -0.5658139267494671
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.0011508368002978026,
+          "ci95": [
+            0.0006704063987421358,
+            0.0016092477404879416
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.007484333637433949,
+          "ci95": [
+            0.004266931116579531,
+            0.010655590868913444
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "io_attention_change": {
+          "estimate": -9.430801023543878e-06,
+          "ci95": [
+            -7.051007258595809e-05,
+            4.785659190952133e-05
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.0001978922874119604,
+          "ci95": [
+            -0.0003111375580564485,
+            -8.982692069040291e-05
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.0001884614863881806,
+          "ci95": [
+            3.7751595816634675e-05,
+            0.00034081657059980257
+          ]
+        },
+        "draw_estimates": [
+          {
+            "logit_gap": -3.2393273543088865,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05562532900046044,
+            "subject_attention": 0.6601703979361516,
+            "attention_contrast": -0.6045450689356912
+          },
+          {
+            "logit_gap": -3.2464610766141844,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05550225510244043,
+            "subject_attention": 0.6607886939667739,
+            "attention_contrast": -0.6052864388643334
+          },
+          {
+            "logit_gap": -3.2414358915426793,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05540372644594381,
+            "subject_attention": 0.6607076157935154,
+            "attention_contrast": -0.6053038893475716
+          },
+          {
+            "logit_gap": -3.246443733190879,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05550542233947617,
+            "subject_attention": 0.6607791823454392,
+            "attention_contrast": -0.6052737600059631
+          },
+          {
+            "logit_gap": -3.2461657310143495,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05558276737373,
+            "subject_attention": 0.6605761365439647,
+            "attention_contrast": -0.6049933691702347
+          },
+          {
+            "logit_gap": -3.2465856625483585,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05559074753396905,
+            "subject_attention": 0.660367439668148,
+            "attention_contrast": -0.604776692134179
+          },
+          {
+            "logit_gap": -3.245393902827532,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.055613581223252155,
+            "subject_attention": 0.6602928886333337,
+            "attention_contrast": -0.6046793074100816
+          },
+          {
+            "logit_gap": -3.2410724743818626,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05542245311535692,
+            "subject_attention": 0.6605583873505776,
+            "attention_contrast": -0.6051359342352206
+          },
+          {
+            "logit_gap": -3.2467082922275248,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05549198766507638,
+            "subject_attention": 0.6608057243701739,
+            "attention_contrast": -0.6053137367050976
+          },
+          {
+            "logit_gap": -3.2424825613315287,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05552549939919771,
+            "subject_attention": 0.6604833544160311,
+            "attention_contrast": -0.6049578550168334
+          }
+        ]
+      },
+      "16": {
+        "logit_gap": {
+          "estimate": -3.2177445332209267,
+          "ci95": [
+            -3.439935173720885,
+            -2.996904717592093
+          ]
+        },
+        "clean_io_choice_fraction": {
+          "estimate": 0.004807692307692308,
+          "ci95": [
+            0.0,
+            0.01282051282051282
+          ]
+        },
+        "subject_to_io_flip_fraction": {
+          "estimate": 0.0016025641025641025,
+          "ci95": [
+            0.0,
+            0.004807692307692308
+          ]
+        },
+        "io_attention": {
+          "estimate": 0.05609447915295067,
+          "ci95": [
+            0.05163616160552358,
+            0.06081881590607596
+          ]
+        },
+        "subject_attention": {
+          "estimate": 0.6584070954949428,
+          "ci95": [
+            0.6229815246970751,
+            0.693479535351388
+          ]
+        },
+        "attention_contrast": {
+          "estimate": -0.6023126163419921,
+          "ci95": [
+            -0.6410650519354153,
+            -0.5631169450368907
+          ]
+        },
+        "normalized_recovery": {
+          "estimate": 0.005219969849266594,
+          "ci95": [
+            0.004658957529027532,
+            0.005835519172857435
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.03394746841528473,
+          "ci95": [
+            0.029629370730655892,
+            0.03868258887376574
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.001602564102564103,
+          "ci95": [
+            0.0,
+            0.004807692307692308
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.0005586714320368197,
+          "ci95": [
+            0.00038073428767509287,
+            0.0007367010722028293
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.002343778894879911,
+          "ci95": [
+            -0.002705520559818661,
+            -0.0020217268811298737
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.0029024503269167168,
+          "ci95": [
+            0.0024973315754930033,
+            0.0033281393598232315
+          ]
+        },
+        "draw_estimates": [
+          {
+            "logit_gap": -3.1887961748318796,
+            "clean_io_choice_fraction": 0.00641025641025641,
+            "subject_to_io_flip_fraction": 0.003205128205128205,
+            "io_attention": 0.05581792069577391,
+            "subject_attention": 0.657289891766432,
+            "attention_contrast": -0.6014719710706581
+          },
+          {
+            "logit_gap": -3.2455904269829774,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05542823352544264,
+            "subject_attention": 0.6608028470132595,
+            "attention_contrast": -0.605374613487817
+          },
+          {
+            "logit_gap": -3.2428126549109435,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.055787672670796894,
+            "subject_attention": 0.6606624262073101,
+            "attention_contrast": -0.6048747535365132
+          },
+          {
+            "logit_gap": -3.2390960730039158,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.056252068741648543,
+            "subject_attention": 0.6593244998978499,
+            "attention_contrast": -0.6030724311562013
+          },
+          {
+            "logit_gap": -3.1942099241109996,
+            "clean_io_choice_fraction": 0.00641025641025641,
+            "subject_to_io_flip_fraction": 0.003205128205128205,
+            "io_attention": 0.05608738137025517,
+            "subject_attention": 0.6576200063603047,
+            "attention_contrast": -0.6015326249900494
+          },
+          {
+            "logit_gap": -3.202336289943793,
+            "clean_io_choice_fraction": 0.00641025641025641,
+            "subject_to_io_flip_fraction": 0.003205128205128205,
+            "io_attention": 0.05648279731674567,
+            "subject_attention": 0.657134854927277,
+            "attention_contrast": -0.6006520576105313
+          },
+          {
+            "logit_gap": -3.2455118955709996,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.055927375663230076,
+            "subject_attention": 0.6596655309773408,
+            "attention_contrast": -0.6037381553141108
+          },
+          {
+            "logit_gap": -3.19323140841264,
+            "clean_io_choice_fraction": 0.00641025641025641,
+            "subject_to_io_flip_fraction": 0.003205128205128205,
+            "io_attention": 0.056253627039087664,
+            "subject_attention": 0.6571418639176931,
+            "attention_contrast": -0.6008882368786055
+          },
+          {
+            "logit_gap": -3.1913341589463062,
+            "clean_io_choice_fraction": 0.00641025641025641,
+            "subject_to_io_flip_fraction": 0.003205128205128205,
+            "io_attention": 0.05652283445334223,
+            "subject_attention": 0.6561025095005066,
+            "attention_contrast": -0.5995796750471644
+          },
+          {
+            "logit_gap": -3.2345263254948153,
+            "clean_io_choice_fraction": 0.003205128205128205,
+            "subject_to_io_flip_fraction": 0.0,
+            "io_attention": 0.05638488005318392,
+            "subject_attention": 0.6583265243814542,
+            "attention_contrast": -0.6019416443282702
+          }
+        ]
+      }
+    },
+    "top_minus_random": {
+      "1": {
+        "normalized_recovery": {
+          "estimate": 0.059799214570360755,
+          "ci95": [
+            0.053151468666218886,
+            0.06585652150629233
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.3888972554451393,
+          "ci95": [
+            0.32721162226719736,
+            0.4483672249317161
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.01282051282051282,
+          "ci95": [
+            0.003205128205128205,
+            0.02564102564102564
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.01841057518766505,
+          "ci95": [
+            0.01544924807986926,
+            0.021229941324418182
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.03765813753677483,
+          "ci95": [
+            -0.04289191266283006,
+            -0.032162895302694075
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.056068712724439806,
+          "ci95": [
+            0.04787880146685404,
+            0.06390687821941424
+          ]
+        }
+      },
+      "2": {
+        "normalized_recovery": {
+          "estimate": 0.10551589357137725,
+          "ci95": [
+            0.09518937480583174,
+            0.11471666004367223
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 0.6862103743430903,
+          "ci95": [
+            0.5864619165276871,
+            0.7830018992072508
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.022435897435897436,
+          "ci95": [
+            0.009615384615384614,
+            0.038461538461538464
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.033812554281552686,
+          "ci95": [
+            0.02887135439071594,
+            0.03860580603230911
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.06253043658649315,
+          "ci95": [
+            -0.07059584030762135,
+            -0.05443452754428089
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.09634299086804565,
+          "ci95": [
+            0.08359356345457154,
+            0.10899445790294396
+          ]
+        }
+      },
+      "4": {
+        "normalized_recovery": {
+          "estimate": 0.15810228545857516,
+          "ci95": [
+            0.14496191004033082,
+            0.17007957631357637
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 1.028199874132108,
+          "ci95": [
+            0.8806634448812558,
+            1.1652333007103355
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.04487179487179487,
+          "ci95": [
+            0.025641025641025637,
+            0.06730769230769232
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.05527166838879706,
+          "ci95": [
+            0.04771787640521956,
+            0.06257342097494843
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.10245515667857263,
+          "ci95": [
+            -0.11521410745902876,
+            -0.08973105693940443
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.15772682506736974,
+          "ci95": [
+            0.1372371655932489,
+            0.17737276824442846
+          ]
+        }
+      },
+      "8": {
+        "normalized_recovery": {
+          "estimate": 0.23335228827580845,
+          "ci95": [
+            0.21690999506196024,
+            0.2472203383587203
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 1.5175795386999076,
+          "ci95": [
+            1.3271094773824397,
+            1.7009309929227225
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.11217948717948723,
+          "ci95": [
+            0.08012820512820513,
+            0.14423076923076922
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.09283047046753777,
+          "ci95": [
+            0.08120488701098273,
+            0.10371125735058688
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.1843910949495739,
+          "ci95": [
+            -0.20520484667820596,
+            -0.16363547621915744
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.27722156541711185,
+          "ci95": [
+            0.24545090030950642,
+            0.30821854707624
+          ]
+        }
+      },
+      "16": {
+        "normalized_recovery": {
+          "estimate": 0.25605816851746965,
+          "ci95": [
+            0.23935707425917127,
+            0.27070391935736604
+          ]
+        },
+        "logit_gap_change": {
+          "estimate": 1.6652445970437464,
+          "ci95": [
+            1.4643283681838946,
+            1.8647289195427532
+          ]
+        },
+        "clean_io_choice_fraction_change": {
+          "estimate": 0.1490384615384616,
+          "ci95": [
+            0.11378205128205131,
+            0.1826923076923077
+          ]
+        },
+        "io_attention_change": {
+          "estimate": 0.10408449827600867,
+          "ci95": [
+            0.09118958861881908,
+            0.11651917632131255
+          ]
+        },
+        "subject_attention_change": {
+          "estimate": -0.2193372797507508,
+          "ci95": [
+            -0.2442485680364264,
+            -0.19457617434434235
+          ]
+        },
+        "attention_contrast_change": {
+          "estimate": 0.3234217780267592,
+          "ci95": [
+            0.2860546044641401,
+            0.35960948604590004
+          ]
+        }
+      }
+    }
+  }
+}

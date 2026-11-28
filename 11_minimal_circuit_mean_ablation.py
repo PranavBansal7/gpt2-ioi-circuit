@@ -20,12 +20,8 @@ Methodology:
     5. Mean-ablate all other 118 heads and unselected positions with template ABC means.
     6. Evaluate circuit logit difference retention vs. the full model.
 
-Empirical Findings:
-    - Full-model clean logit difference: +3.5519
-    - Minimal 26-head circuit logit difference: +2.9712
-    - ABC baseline logit difference: -0.3439
-    - Retention of clean-vs-ABC logit gap: 85.1%
-    Proves that the 26-head circuit alone is sufficient to execute the IOI computation.
+See results/benchmark_notes.md for the two historical retention results and
+their provenance.
 """
 
 from __future__ import annotations

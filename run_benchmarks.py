@@ -9,7 +9,7 @@ Indirect Object Identification circuit in GPT-2 Small:
 3. S-Inhibition Component Value Dominance (v=+0.317 vs q/k/pattern~0)
 4. Writing Direction Projections (L9H9: +66.33, r=+0.64; L11H10: -33.85, r=-0.65)
 5. OV Name Copying Scores across 109 single-token names (+W_OV vs -W_OV)
-6. Minimal Circuit Mean Ablation: 26-head retention (85.1%) vs 118 ablated heads
+6. Minimal Circuit Mean Ablation: 26-head retention with 118 ablated heads
 7. Conditional Minimality Scoring across all 7 circuit categories
 """
 
@@ -222,8 +222,7 @@ def benchmark_minimal_circuit(model: HookedTransformer) -> dict:
     print(f"Full Model Clean Score:        {clean_diff:+.4f}")
     print(f"26-Head Circuit Score:         {circuit_diff:+.4f}")
     print(f"ABC-Corrupted Baseline Score:  {abc_diff:+.4f}")
-    print(f"Circuit Retention of Gap:      {retention_pct:.1f}%")
-    print("Ablating 118 non-circuit heads retains >85% of task performance.")
+    print(f"Ablating 118 non-circuit heads retains {retention_pct:.2f}% of the clean-vs-ABC logit gap.")
 
     return {
         "full_model_score": clean_diff,

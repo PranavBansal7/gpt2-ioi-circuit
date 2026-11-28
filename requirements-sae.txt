@@ -1,0 +1,6 @@
+-r requirements.txt
+torch==2.6.0
+transformer-lens==2.16.1
+transformers==4.51.3
+sae-lens==5.10.7
+matplotlib>=3.8,<4

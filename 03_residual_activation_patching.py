@@ -28,6 +28,9 @@ from typing import Callable
 import torch
 from transformer_lens import HookedTransformer, utils
 
+from legacy_ioi_data import ANSWER_NAME_PAIRS as answer_name_pairs
+from legacy_ioi_data import PROMPTS as prompts
+
 # -----------------------------------------------------------------------------
 # 0. Model Setup & Reproducibility
 # -----------------------------------------------------------------------------
@@ -58,29 +61,6 @@ print(
 # 1. IOI Dataset Construction
 # -----------------------------------------------------------------------------
 
-templates = [
-    "When John and Mary went to the shops,{} gave the bag to",
-    "When Tom and James went to the park,{} gave the ball to",
-    "When Dan and Sid went to the shops,{} gave an apple to",
-    "After Martin and Amy went to the park,{} gave a drink to",
-]
-name_pairs = [
-    (" Mary", " John"),
-    (" Tom", " James"),
-    (" Dan", " Sid"),
-    (" Martin", " Amy"),
-]
-
-prompts = [
-    template.format(subject)
-    for template, (io_name, subject_name) in zip(templates, name_pairs)
-    for subject in (subject_name, io_name)
-]
-answer_name_pairs = [
-    names[::direction]
-    for names in name_pairs
-    for direction in (1, -1)
-]
 answer_tokens = torch.cat(
     [model.to_tokens(names, prepend_bos=False).T for names in answer_name_pairs],
     dim=0,

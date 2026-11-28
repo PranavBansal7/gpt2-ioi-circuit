@@ -6,29 +6,27 @@
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-An end-to-end mechanistic interpretability research suite reverse-engineering the **26-head Indirect Object Identification (IOI) circuit** in **117M-parameter GPT-2 Small** (12 layers, 12 heads/layer, $d_{\text{model}} = 768, d_{\text{head}} = 64, d_{\text{vocab}} = 50,257$) from first principles.
+This project reproduces and extends the **26-head, seven-class Indirect Object Identification (IOI) circuit** in **GPT-2 Small** described by [Wang et al. (2022)](https://arxiv.org/abs/2211.00593).
 
-Replicating and extending the foundational interpretability framework established by Wang et al. ([2022](https://arxiv.org/abs/2211.00593)), this repository provides an empirical and mathematical dissection of the complete computational graph executing indirect object resolution. The pipeline demonstrates how low-level attention mechanisms systematically identify name duplicates, inhibit repeated subject representations, and project the indirect object directly into the vocabulary unembedding space through **Direct Logit Attribution (DLA)**, **residual activation patching**, **head-component decomposition**, **causal path patching**, **unembedding writing-direction projections**, **Output-Value (OV) copying scores**, **template-conditional mean ablation**, and **conditional minimality scoring**.
+- **Circuit reproduction (scripts 01–12).** Trace how attention heads detect repeated names, suppress the subject, and promote the indirect object. The analyses use direct logit attribution, activation and path patching, output-value (OV) copying scores, and template-conditional mean ablation.
+- **Held-out sparse autoencoder (SAE) experiment (script 13).** Rank features from a pretrained layer-9 SAE on development prompts, then patch a small subset on prompts with disjoint names and template families. Measure changes in the model's logit gap and in a Name Mover head's attention.
 
----
+## Held-out SAE feature patching
 
-## SAE Feature Patching on Held-Out IOI Prompts
+The experiment freezes a gradient-based feature ranking on **156 development pairs** and patches feature differences at the final prompt token, just before layer 9. It evaluates both orientations of **156 held-out pairs** (312 prompts) with fixed clean answer labels.
 
-Install the experiment dependencies with `python -m pip install -r requirements-sae.txt`. Run the experiment from the repository root.
+| Intervention | Held-out logit-gap recovery |
+| --- | ---: |
+| Top 16 SAE features | **26.1%** (95% CI 24.4–27.6%) |
+| 16 frequency-matched random features (mean of 10 draws) | **0.52%** |
+| All SAE features | **32.0%** |
+| Full residual patch | **91.5%** |
 
-```bash
-python 13_sae_feature_patching.py
-```
+The top-16 patch shifted **L9H9** attention toward the indirect object relative to the repeated subject by **32.6 percentage points** (95% CI 28.9–36.2). It flipped the two-name preference on **47 of 312** prompts. The patched mean logit gap was **−1.552**, so the model still favored the subject on average. Establishing L9H9 mediation would require a separate intervention on that head.
 
-The script reproduces the eight-prompt residual patch and ranks features on 156 development pairs using the activation difference times the decoder-projected logit-gap gradient at the corrupted residual. It freezes the ranking before evaluating 156 test pairs with disjoint names and template families. Both orientations of each pair use fixed clean answer labels. Each patch adds the selected features’ decoded clean-minus-corrupted difference to the original corrupted residual at END, immediately before layer 9. The controls include ten development-frequency-matched draws, the full SAE transfer, and the full residual patch.
+See the [experiment protocol and rerun instructions](results/sae_feature_patching.md) and the [saved results](results/sae_feature_patching.json).
 
-The original patch reproduced **93.84%** recovery. On the held-out split, clean and corrupted logit gaps were +3.252 and −3.252. The top 16 features recovered **26.1%** of that gap (95% CI 24.4–27.6%), compared with **0.52%** for same-size random draws, **32.0%** for all SAE features, and **91.5%** for the full residual. The top-16 mean gap was −1.552, with 47 of 312 oriented prompts switching from favoring the clean subject to favoring the clean IO among the two candidate names.
-
-The top-16 edit raised mean L9H9 attention to the clean IO’s first mention by 10.5 percentage points and lowered attention to the clean subject’s first mention by 22.2 points. The resulting contrast shifted by **32.6 points** (95% CI 28.9–36.2). This establishes that the same residual edit changes name preference on some prompts and shifts attention. Testing whether L9H9 mediates the logit effect would require intervening on the head. The checkpoint, runtime versions, split fingerprints, selected features, and paired-bootstrap intervals are recorded in the [results JSON](results/sae_feature_patching.json).
-
-![Two panels showing IOI logit-gap recovery and L9H9 attention shift](results/sae_feature_patching.png)
-
-For a future layer-8 MLP transcoder experiment, first measure whether patching that MLP’s output at END affects the logit gap or L9H9 attention.
+![Held-out IOI logit-gap recovery and L9H9 attention shift by number of patched features](results/sae_feature_patching.png)
 
 ---
 
@@ -69,7 +67,7 @@ flowchart TD
 
     subgraph BackupAndNegative["5. Backup & Anti-Copying Regulation (Layers 10-11)"]
         BNM["Backup Name Movers (L10H1, L10H2, L10H6, L10H10, L11H2, L11H9)\nCompensate if primary Name Movers are ablated"]
-        NNM["Negative Name Movers (L10H7, L11H10)\nApply calibrated -W_U['Mary'] anti-copying suppression\nPrevents overconfidence / uncalibrated logits"]
+        NNM["Negative Name Movers (L10H7, L11H10)\nApply a negative write in the IO direction\nReduces the IO logit"]
     end
 
     subgraph Output["Output Prediction"]
@@ -95,25 +93,25 @@ flowchart TD
 
 ## Empirical Benchmark Results & Quantitative Metrics
 
-The historical GPT-2 Small metrics are in [`results/ioi_circuit_metrics.json`](results/ioi_circuit_metrics.json). The unified runner’s results are in [`results/benchmark_summary.json`](results/benchmark_summary.json).
+This table summarizes the circuit reproduction. See the [historical metrics](results/ioi_circuit_metrics.json), the [unified benchmark summary](results/benchmark_summary.json), and the [notes on why the saved retention figures differ](results/benchmark_notes.md).
 
 | Mechanistic Property | Target Component / Circuit Node | Empirical Metric | Baseline / Comparison | Significance |
 | :--- | :--- | :--- | :--- | :--- |
-| **Baseline Preference** | Full GPT-2 Small | **+3.5519 logit diff** | -3.5519 on corrupted input | Model robustly predicts correct IO name over duplicate subject |
+| **Baseline Preference** | Full GPT-2 Small | **+3.5519 logit diff** | -3.5519 on corrupted input | Positive mean preference for the indirect object on the baseline prompts |
 | **Direct Logit Attribution (DLA)** | Primary Name Mover **L9H9** | **+2.9855 Δlogit** | Next head: L9H6 (+1.3845) | Accounts for **84.1%** of total model logit preference alone |
 | **DLA Suppression** | Negative Name Mover **L10H7** | **-1.8987 Δlogit** | Negative head: L11H10 (-0.9702) | Dedicated anti-copying head actively suppressing IO logit |
-| **Residual Stream Tracing** | Layers 0–8 at **pos(S2)** | **+0.9228 → +1.0011 recovery** | pos(END): ≈ 0.000 | Information strictly resides at the second subject position |
-| **Residual Transition** | Layers 9–11 at **pos(END)** | **+0.9384 → +1.0048 recovery** | pos(S2): ≈ 0.000 | Abrupt information handover from subject token to prompt end |
-| **Head Activation Patching** | S-Inhibition **L8H6** / **L8H10** | **+0.3186 (L8H6), +0.2779 (L8H10)** | Non-circuit heads: ≈ 0.000 | Causal intervention restores clean performance on corrupted batch |
-| **Component Decomposition** | S-Inhibition **L8H6** (Value input) | **+0.3172 recovery** (v) | Pattern: +0.0103; Q/K ≈ 0.0 | **100% Value-driven**: S-inhibition heads matter for what they read |
-| **Component Decomposition** | Induction Head **L5H5** (Pattern) | **+0.3444 recovery** (pattern) | Value (v): -0.0003 | **100% Routing-driven**: Induction heads matter for where they attend |
-| **Direct Path Patching** | Head → Final Residual (`resid_post`) | **L9H9: -0.9217 metric drop** | Corrupted baseline: -1.000 | Noising L9H9 alone destroys **92.2%** of direct logit writing |
-| **Inhibitory Path Patching** | Negative Name Mover **L10H7** | **+0.5408 metric gain** | Clean baseline: 0.000 | Noising L10H7 *boosts* performance by removing negative logit drain |
-| **Sender Path Patching** | Earlier heads → S-Inhibition V inputs | **L5H5: -0.3395, L6H9: -0.1289** | Early: L3H0 (-0.1186) | Proves causal pipeline from Duplicate/Induction heads into S-Inhibition |
+| **Residual Stream Tracing** | Layers 0–8 at **pos(S2)** | **65.7–100.1% recovery** at reported layers | Clean-to-corrupted activation patch | Early residual patches at the repeated subject recover much of the logit gap |
+| **Residual Stream Tracing** | Layers 9–11 at **pos(END)** | **93.8–100.5% recovery** | Clean-to-corrupted activation patch | Late residual patches at the final prompt token recover much of the gap |
+| **Head Activation Patching** | S-Inhibition **L8H6** / **L8H10** | **31.9% (L8H6), 27.8% (L8H10) recovery** | Clean-to-corrupted head-output patch | Each head partially recovers the clean logit gap |
+| **Component Decomposition** | S-Inhibition **L8H6** (value input) | **31.7% recovery** | Pattern: 1.0% | Value patching recovers nearly as much as patching the full head output |
+| **Component Decomposition** | Induction head **L5H5** (attention pattern) | **34.4% recovery** | Query: 34.4%, value: −0.03% | The pattern and query patches recover much more of the gap than the value patch |
+| **Direct Path Patching** | Head → Final Residual (`resid_post`) | **L9H9: -0.9217 metric drop** | Corrupted baseline: -1.000 | Corrupting this path removes **92.2%** of the clean–corrupted logit gap |
+| **Inhibitory Path Patching** | Negative Name Mover **L10H7** | **+0.5408 metric gain** | Clean baseline: 0.000 | Corrupting this path raises the logit gap by **54.1%** of the clean–corrupted span |
+| **Sender Path Patching** | Earlier heads → S-Inhibition V inputs | **L5H5: -0.3395, L6H9: -0.1289** | Early: L3H0 (-0.1186) | Sender patches through S-Inhibition value inputs reduce the logit gap |
 | **Writing-Direction Alignment** | Name Mover **L9H9** at pos(END) | **+66.33 projection, r = +0.6387** | Attention mean: 0.8170 | Attention to IO correlates with positive unembedding projection |
 | **Anti-Writing Alignment** | Negative Name Mover **L11H10** | **-33.85 projection, r = -0.6517** | Attention mean: 0.6425 | Attention to IO correlates with inverted negative unembedding write |
-| **OV Copying Score (+W_OV)** | Name Movers (L9H9, L7H10, L8H11) | **100.0% top-5 accuracy** | Group mean: **96.33%** | Isolated OV circuit copies input name into top-5 vocabulary logits |
-| **OV Anti-Copying (-W_OV)** | Negative Name Movers (L10H7, L11H10) | **100.0% top-5 accuracy** | Ordinary +W_OV: 0.00% | Mathematically confirms dedicated sign-inverted copying operators |
+| **OV Copying Score (+W_OV)** | Name Movers **L9H9**, **L9H6**, **L10H0** | **100.0%, 94.5%, 94.5%** top-5 copying | 109 single-token names | Isolated OV maps promote the input name |
+| **OV Anti-Copying (−W_OV)** | Negative Name Movers **L10H7**, **L11H10** | **100.0%** top-5 copying after sign reversal | 109 single-token names | Their isolated OV maps have the opposite sign to copying |
 | **Early Head Attention Scans** | Previous-Token Head **L4H11** | **98.92% attention on pos(i-1)** | Duplicate Head: L3H0 (63.01%) | Confirms specialized diagonal routing mechanisms on random sequences |
 | **Minimal Circuit Faithfulness** | **26-Head Proposed Circuit** | **37.91% retention in the unified benchmark** | 85.1% in the historical metrics | [Configuration and provenance](results/benchmark_notes.md) |
 | **Conditional Minimality** | Negative Movers: **L10H7** / **L11H10** | **42.37% (L10H7), 36.92% (L11H10)** | Group mean: **39.65%** | Highest minimality scores across all 7 circuit categories |
@@ -154,10 +152,10 @@ $$
 \text{DLA}(l, h) = \left( \text{LN-scale}_N \odot \left( z_N^{l,h} \, W_O^{l,h} \right) \right)^T d_{\text{diff}}
 $$
 
-Summing across all components reconstructs the true model logit difference with exact precision (+3.551880).
+The [attribution script](02_direct_logit_attribution.py) verifies that projecting the final residual reconstructs the mean model logit gap (+3.551880 to six decimal places).
 
 ### 3. Normalized Causal Activation Patching
-To test the causal necessity and sufficiency of activation $a^{l,h}$ at position $p$, we run corrupted inputs $x_{\text{corrupt}}$ (where subject names are swapped) while substituting clean activations $a_{\text{clean}}^{l,h}[p]$ via hook intervention:
+To measure the effect of restoring activation $a^{l,h}$ at position $p$, we run corrupted inputs $x_{\text{corrupt}}$ (where subject names are swapped) while substituting clean activations $a_{\text{clean}}^{l,h}[p]$ via hook intervention:
 
 $$
 \text{Recovery}(a^{l,h}[p]) = \frac{\mathcal{M}_{\text{IOI}}(x_{\text{corrupt}} \mid a^{l,h}[p] \leftarrow a_{\text{clean}}^{l,h}[p]) - \mathcal{M}_{\text{IOI}}(x_{\text{corrupt}})}{\mathcal{M}_{\text{IOI}}(x_{\text{clean}}) - \mathcal{M}_{\text{IOI}}(x_{\text{corrupt}})}
@@ -175,7 +173,7 @@ $$
 
 This cleanly separates heads that write directly to the logits (e.g. L9H9: -0.9217) from intermediate routing heads that only affect downstream attention patterns.
 
-### 5. Output-Value (OV) Copying Eigenvalue Operator
+### 5. Output-Value (OV) Copying
 For a candidate name-mover head, the isolated transformation mapping an input token representation through the OV circuit to the output logits is:
 
 $$
@@ -197,7 +195,7 @@ $$
 M(v) = \frac{\left| \mathcal{M}_{\text{IOI}}(\mathcal{C} \setminus \mathcal{K}) - \mathcal{M}_{\text{IOI}}(\mathcal{C} \setminus (\mathcal{K} \cup \{v\})) \right|}{\left| \mathcal{M}_{\text{IOI}}(\text{Full Model}) \right|}
 $$
 
-This unmasks backup heads (e.g. L10H10: 21.24%) and proves the strict causal necessity of each sub-component.
+The score measures a head's marginal contribution under the specified ablation. For example, the historical score for backup head L10H10 was 21.24% under its reference ablation.
 
 ---
 
@@ -216,14 +214,19 @@ This unmasks backup heads (e.g. L10H10: 21.24%) and proves the strict causal nec
 ├── 10_early_head_validation.py          # Functional classification of Duplicate, Previous, and Induction heads
 ├── 11_minimal_circuit_mean_ablation.py  # 26-head circuit validation via template-conditional mean ablation
 ├── 12_circuit_minimality_scores.py      # Conditional minimality scoring uncovering redundancy and backup heads
-├── 13_sae_feature_patching.py         # Held-out causal patching of pretrained layer-9 SAE features
+├── 13_sae_feature_patching.py          # Held-out patching of pretrained layer-9 SAE features
+├── sae_ioi_{data,patching,report}.py     # Matched pairs, feature-transfer helpers, and reporting
+├── legacy_ioi_data.py                   # Original eight-prompt sanity-check data
 ├── run_benchmarks.py                    # Unified CLI benchmark runner & metric tabulator
 ├── results/
 │   ├── ioi_circuit_metrics.json         # Serialized empirical findings across all 12 modules
-│   └── benchmark_summary.json           # Aggregated summary report
-├── tests/
-│   └── test_ioi_circuit.py              # Pytest test suite verifying mathematical operators & hooks
-├── requirements.txt                     # Pinned project dependencies
+│   ├── benchmark_summary.json           # Metrics from the circuit benchmark runner
+│   ├── benchmark_notes.md               # Circuit retention provenance
+│   ├── sae_feature_patching.md          # SAE protocol, results, and rerun commands
+│   └── sae_feature_patching.{json,png}  # SAE results and figure
+├── tests/                               # Circuit and SAE helper tests
+├── requirements.txt                     # Circuit and test dependencies
+├── requirements-sae.txt                 # Additional SAE experiment dependencies
 ├── LICENSE                              # MIT License
 └── README.md                            # Complete architectural documentation & empirical benchmarks
 ```
@@ -232,28 +235,37 @@ This unmasks backup heads (e.g. L10H10: 21.24%) and proves the strict causal nec
 
 ## Quickstart
 
-### 1. Installation
+### Circuit reproduction
 Clone the repository and install the dependencies:
 ```bash
 git clone https://github.com/PranavBansal7/gpt2-ioi-circuit.git
 cd gpt2-ioi-circuit
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 2. Run Test Suite
+### Tests
 Verify mathematical operations, metric calibrations, hook isolation, and tensor shapes:
 ```bash
 python -m pytest tests/ -v
 ```
 
-### 3. Run Unified Benchmark Suite
-Execute the end-to-end benchmark suite and serialize empirical results:
+### Circuit benchmark runner
+
+Run the baseline and direct attribution, component patching, writing-direction projections, and circuit-ablation benchmarks. The runner writes the results to `results/benchmark_summary.json`.
 ```bash
 python run_benchmarks.py --save
 ```
 
-### 4. Run Individual Analyses
-Execute any individual mechanistic analysis independently:
+### SAE experiment
+
+```bash
+python -m pip install -r requirements-sae.txt
+python 13_sae_feature_patching.py --device cpu --cpu-threads 6 --pair-batch-size 12 --output-dir /tmp/ioi-sae-results
+```
+
+The command above matches the saved run's CPU settings and writes the rerun to a separate directory. See the [experiment note](results/sae_feature_patching.md) for checkpoint details, output files, and the original eight-prompt sanity check.
+
+### Individual circuit analyses
 ```bash
 # Baseline IOI Logit Difference
 python 01_ioi_logit_difference.py

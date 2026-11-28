@@ -1,5 +1,7 @@
 # 26-head circuit retention
 
+These figures describe the circuit reproduction in script 11 and the unified runner. The [held-out SAE experiment](sae_feature_patching.md) uses script 13, a different prompt split, and a clean–corrupted logit-gap denominator.
+
 Both saved values use `100 × (circuit − ABC) / (full clean − ABC)` with the scores below. The runner prints this computed value for the run at hand.
 
 | Saved result | Full clean gap | Circuit gap | ABC gap | Retention |
